@@ -209,6 +209,23 @@ h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.025em;line-height:1.15;marg
 .job li b{color:var(--text);font-weight:600}
 .edu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
 .edu .card h3{font-size:16.5px}
+.cert-head{font-size:22px;margin-top:64px}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.cert{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.cert:hover{border-color:rgba(255,255,255,.22);transform:translateY(-3px)}
+.cert-thumb{display:block;width:100%;aspect-ratio:1.414/1;padding:0;border:0;background:#fff;cursor:zoom-in;overflow:hidden}
+.cert-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.cert:hover .cert-thumb img{transform:scale(1.04)}
+.cert-thumb:focus-visible{outline:2px solid var(--text);outline-offset:-4px}
+.cert figcaption{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cert small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cert h3{font-size:15.5px;line-height:1.35}
+.cert p{color:var(--muted);font-size:13.5px}
+.cert-verify{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:12px;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.lightbox{margin:auto;overflow:visible;border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh}
+.lightbox::backdrop{background:rgba(0,0,0,.86)}
+.lightbox img{display:block;max-width:100%;max-height:88vh;border-radius:8px}
+.lightbox .lb-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(10,10,10,.75);color:#fff;font-size:20px;cursor:pointer}
 .edu .card small{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
 
 /* why */
@@ -254,7 +271,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .nav .btn-primary{display:none}
 }
 @media (max-width:620px){
-  .grid,.skills,.edu{grid-template-columns:1fr}
+  .grid,.skills,.edu,.certs{grid-template-columns:1fr}
   .skill.core{grid-column:auto}
   form{grid-template-columns:1fr}
   section{padding:72px 0}
@@ -272,7 +289,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .card.mini h3{font-size:17px;margin:6px 0 6px}.card.mini p{font-size:14.5px;flex:1}
 .card.mini.hide{display:none}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
-@media (max-width:980px){.mini-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:980px){.mini-grid,.certs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.certs{grid-template-columns:1fr}}
 @media (max-width:620px){.mini-grid{grid-template-columns:1fr}}
 /* photo */
 .hero-id{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -714,9 +732,35 @@ html:not(.js) .reveal-btn,html:not(.js) .dots{display:none}
       </div>
     </div>
 
+    <h3 class="cert-head reveal" id="certifications">Certifications &amp; recognition</h3>
+    <div class="certs">
+      <figure class="cert reveal">
+        <button type="button" class="cert-thumb" data-full="certs/al-ghurair-qr-code-2021.jpg" aria-label="View certificate: Exceptional Performer — QR Code Solution Ecosystem"><img src="certs/al-ghurair-qr-code-2021-thumb.jpg" alt="Exceptional Performer — QR Code Solution Ecosystem certificate" loading="lazy" width="640" height="452"></button>
+        <figcaption><small>Award · Dec 2021</small><h3>Exceptional Performer — QR Code Solution Ecosystem</h3><p>Group IT, Al Ghurair · for the region-first QR lead-generation platform for Properties</p></figcaption>
+      </figure>
+      <figure class="cert reveal">
+        <button type="button" class="cert-thumb" data-full="certs/al-ghurair-eqari-2021.jpg" aria-label="View certificate: Exceptional Performer — Properties EQARI Implementation"><img src="certs/al-ghurair-eqari-2021-thumb.jpg" alt="Exceptional Performer — Properties EQARI Implementation certificate" loading="lazy" width="640" height="452"></button>
+        <figcaption><small>Award · Sep 2021</small><h3>Exceptional Performer — Properties EQARI Implementation</h3><p>Group IT, Al Ghurair · delivered on schedule through high-pressure, COVID-era timelines</p></figcaption>
+      </figure>
+      <figure class="cert reveal">
+        <button type="button" class="cert-thumb" data-full="certs/aws-course-completion.jpg" aria-label="View certificate: Introduction to Containers"><img src="certs/aws-course-completion-thumb.jpg" alt="Introduction to Containers certificate" loading="lazy" width="640" height="452"></button>
+        <figcaption><small>AWS · Oct 2024</small><h3>Introduction to Containers</h3><p>AWS Training & Certification · course completion</p></figcaption>
+      </figure>
+      <figure class="cert reveal">
+        <button type="button" class="cert-thumb" data-full="certs/coursera-prompt-engineering-chatgpt.jpg" aria-label="View certificate: Prompt Engineering for ChatGPT"><img src="certs/coursera-prompt-engineering-chatgpt-thumb.jpg" alt="Prompt Engineering for ChatGPT certificate" loading="lazy" width="640" height="452"></button>
+        <figcaption><small>Coursera · Aug 2024</small><h3>Prompt Engineering for ChatGPT</h3><p>Vanderbilt University via Coursera</p><a class="cert-verify" href="https://coursera.org/verify/3Q81S4C1ZSWM" target="_blank" rel="noopener">Verify ↗</a></figcaption>
+      </figure>
+      <figure class="cert reveal">
+        <button type="button" class="cert-thumb" data-full="certs/cyber-security-training.jpg" aria-label="View certificate: Security Awareness Training"><img src="certs/cyber-security-training-thumb.jpg" alt="Security Awareness Training certificate" loading="lazy" width="640" height="452"></button>
+        <figcaption><small>Security · Jul 2025</small><h3>Security Awareness Training</h3><p>Defense.com · 14 modules incl. phishing, data privacy and social engineering</p></figcaption>
+      </figure>
+      <figure class="cert reveal">
+        <button type="button" class="cert-thumb" data-full="certs/hackerrank-problem-solving-basic.jpg" aria-label="View certificate: Problem Solving (Basic)"><img src="certs/hackerrank-problem-solving-basic-thumb.jpg" alt="Problem Solving (Basic) certificate" loading="lazy" width="640" height="452"></button>
+        <figcaption><small>HackerRank · Mar 2021</small><h3>Problem Solving (Basic)</h3><p>HackerRank skill assessment</p><a class="cert-verify" href="https://www.hackerrank.com/certificates/c958af119088" target="_blank" rel="noopener">Verify ↗</a></figcaption>
+      </figure>
+    </div>
+
     <div class="edu">
-      <div class="card reveal"><small>Award</small><h3>Best Performer — Eqarcom Project</h3><p>Al-Ghurair Properties (via Tech Carrot)</p></div>
-      <div class="card reveal"><small>Award</small><h3>Best Performer — QR Leads Project</h3><p>Al-Ghurair Properties (via Tech Carrot)</p></div>
       <div class="card reveal"><small>Certification</small><h3>ACCP Professional Software Engineering</h3><p>Aptech Computer Education · 2012–2015</p></div>
       <div class="card reveal"><small>Education</small><h3>Bachelor of Science</h3><p>Sindh University, Hyderabad · 2012–2014</p></div>
     </div>
@@ -1066,6 +1110,21 @@ applyFilter();
       word.style.transform=`translateX(calc(-50% - ${q*18}vw))`; stage.style.transform=`translate3d(0,${q*80}px,0) scale(${1-q*.06})`; inner.style.opacity=String(1-q*.9);};
     addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
   }
+})();
+</script>
+<dialog class="lightbox" id="lightbox" aria-label="Certificate">
+  <img id="lbImg" alt="">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+</dialog>
+<script>
+(function(){
+  const d=document.getElementById('lightbox'), img=document.getElementById('lbImg');
+  document.querySelectorAll('.cert-thumb').forEach(b=>b.addEventListener('click',()=>{
+    img.src=b.dataset.full; img.alt=b.querySelector('img').alt;
+    if(d.showModal) d.showModal(); else window.open(b.dataset.full,'_blank');
+  }));
+  d.querySelector('.lb-close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
 })();
 </script>
 </body>
