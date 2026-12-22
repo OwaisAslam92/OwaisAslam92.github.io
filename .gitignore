@@ -1,0 +1,7 @@
+# Publish only the live site files
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/photo-ai.jpg
+!/photo-cutout.png
