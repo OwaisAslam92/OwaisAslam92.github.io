@@ -310,7 +310,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .avatar img,.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05);transition:filter .5s}
 .avatar:hover img,.portrait:hover img{filter:none}
 /* ================= INTRO ================= */
-.intro{--ease:cubic-bezier(.16,1,.3,1);--red:#ff3b1f;position:relative;overflow:hidden;padding:0;border-bottom:1px solid var(--line)}
+.intro{--ease:cubic-bezier(.16,1,.3,1);--red:#ff3b1f;position:relative;overflow:hidden;overflow:clip;padding:0;border-bottom:1px solid var(--line)}
 .intro-inner{position:relative;width:100%;display:flex;flex-direction:column;padding-top:24px;padding-bottom:28px}
 .intro-inner>*{position:relative;z-index:1}
 .intro-grain{position:absolute;inset:-50%;pointer-events:none;opacity:.05;z-index:0;
@@ -323,7 +323,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .intro-meta span{display:inline-flex;align-items:center;gap:8px}
 .intro-meta .dot{background:#4ade80}
 
-.intro-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:clamp(24px,5vh,56px)}
 .intro-head{text-align:left;position:relative;z-index:3}
 .hello{display:flex;align-items:center;justify-content:flex-start;gap:14px;font-family:var(--mono);font-size:clamp(13px,1.2vw,16px);color:var(--muted)}
 .hello-line{display:block;width:44px;height:1px;background:var(--muted);transform-origin:left}
@@ -338,35 +337,68 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .role-track{display:flex;flex-direction:column;transition:transform .8s var(--ease)}
 .role-track span{height:1.3em;line-height:1.3em;white-space:nowrap}
 
-/* interactive terminal */
-.intro-text{margin-top:22px}
-.owsh{margin-top:26px;border:1px solid #2a2a2a;border-radius:14px;background:#0b0b0b;overflow:hidden;font-family:var(--mono);font-size:13px;box-shadow:0 30px 70px -30px rgba(255,59,31,.35)}
-.term-bar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #222;color:var(--muted);font-size:12px;background:#111}
-.tdots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#333;margin-right:5px}
-.term-tip{margin-left:auto;color:var(--dim);font-size:11px}
-.screen{height:250px;overflow-y:auto;padding:12px 14px;line-height:1.7;color:#d4d4d8;cursor:text;scrollbar-width:thin;scrollbar-color:#333 transparent}
-.screen pre{white-space:pre-wrap;font:inherit;margin:2px 0 10px}
-.screen .pr{color:#4ade80}.screen .pa{color:#7dd3fc}.screen .hl{color:var(--red)}.screen .mu{color:var(--dim)}.screen .yl{color:#fbbf24}
-.screen a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.tline{display:flex;gap:8px}
-.tline{align-items:baseline}
-.tline input,.tline input:focus{flex:1;min-width:0;width:auto;height:auto;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;outline:0;color:var(--text);font:inherit;caret-color:var(--red)}
-.sugg{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;border-top:1px solid #1e1e1e;background:#0e0e0e}
-.sugg button{font:inherit;font-size:12px;color:var(--muted);background:#141414;border:1px solid #2a2a2a;border-radius:7px;padding:4px 10px;cursor:pointer;transition:color .2s,border-color .2s}
-.sugg button:hover,.sugg button:focus-visible{color:var(--text);border-color:var(--red);outline:0}
-.sugg span{font-size:11.5px;color:var(--dim);align-self:center;margin-right:4px}
-
-/* framed portrait */
-.hero-portrait{position:relative;justify-self:center;width:100%;max-width:360px}
-.hero-portrait::before{content:"";position:absolute;inset:-28px;border-radius:40px;background:radial-gradient(closest-side,rgba(255,59,31,.26),transparent);filter:blur(10px);z-index:0}
-.pcard{position:relative;z-index:1;border-radius:24px;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.06) 40%,rgba(255,59,31,.55));box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
-.pcard img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:23px}
-.pbadge{position:absolute;z-index:2;left:-18px;bottom:28px;display:flex;align-items:center;gap:8px;background:rgba(14,14,14,.92);border:1px solid #2c2c2c;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:500}
-.pbadge i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:tpulse 1.8s infinite}
-.ptag{position:absolute;z-index:2;right:-14px;top:26px;background:rgba(14,14,14,.92);border:1px solid #2c2c2c;border-radius:14px;padding:9px 13px;text-align:center}
-.ptag b{display:block;font-size:20px;font-weight:800;line-height:1}
-.ptag small{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
+/* bento intro */
+.hb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(20px,4vh,40px)}
+.hb-tile{position:relative;min-width:0;background:linear-gradient(180deg,rgba(24,24,27,.92),rgba(15,15,17,.92));border:1px solid #232327;border-radius:20px;padding:20px;overflow:hidden;transition:border-color .3s}
+.hb-tile:hover{border-color:#34343a}
+.hb-hero{grid-column:1/4;padding:clamp(24px,3vw,36px);background:radial-gradient(600px 300px at 100% 0%,rgba(255,90,54,.13),transparent 60%),linear-gradient(180deg,rgba(24,24,27,.92),rgba(15,15,17,.92))}
+.hb-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);border:1px solid #2e2e34;border-radius:999px;padding:6px 12px 6px 8px;background:rgba(255,255,255,.02);margin-bottom:18px}
+.hb-spark{width:18px;height:18px;border-radius:6px;display:inline-grid;place-items:center;background:linear-gradient(135deg,#ff5a36,#ff9a5a);color:#0a0a0a;font-size:11px;font-weight:900}
+.hb-tagline{font-size:clamp(24px,3vw,40px);font-weight:900;letter-spacing:-.035em;line-height:1.05;margin-top:6px;background:linear-gradient(90deg,#fff 0%,#ffd6c9 35%,#ff5a36 100%);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
+.hb-hero .intro-text{margin-top:16px;max-width:620px}
+.hb-hero .intro-cta{margin-top:22px}
+.hb-photo{grid-column:4;grid-row:1;padding:0;background:#16161a;min-height:360px}
+.hb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hb-pill{position:absolute;display:inline-flex;align-items:center;gap:8px;background:rgba(17,17,19,.92);border:1px solid #2e2e34;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.hb-pill i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:tpulse 1.8s infinite}
+.hb-pill .hb-spark{width:16px;height:16px;font-size:9px;border-radius:5px}
+.hb-pill-ai{top:12px;right:12px}.hb-pill-open{left:12px;bottom:12px}
 @keyframes tpulse{50%{opacity:.35}}
+.hb-agent{grid-column:1/5;padding:0}
+.hb-ag-top{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #232327;flex-wrap:wrap}
+.hb-ag-top>span{font-size:12px;color:var(--dim);margin-right:4px}
+.hb-task{font:inherit;font-size:12.5px;color:#d4d4d8;background:#17171b;border:1px solid #2e2e34;border-radius:999px;padding:6px 12px;cursor:pointer;transition:border-color .2s,color .2s}
+.hb-task:hover,.hb-task:focus-visible{border-color:#ff5a36;color:#fff;outline:0}
+.hb-task.on{border-color:#ff5a36;color:#fff;background:#1c1513}
+.hb-ag-body{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:318px}
+.hb-steps{padding:14px;border-right:1px solid #232327;font-size:13px}
+.hb-prompt{display:flex;gap:9px;margin-bottom:12px}
+.hb-prompt img{flex:none;width:24px;height:24px;border-radius:8px;object-fit:cover;object-position:50% 25%}
+.hb-prompt p{background:#232329;border:1px solid #2e2e34;border-radius:4px 12px 12px 12px;padding:8px 11px;line-height:1.5}
+.hb-step{display:flex;gap:9px;align-items:flex-start;padding:6px 2px;color:var(--muted);animation:hbRise .35s var(--ease)}
+.hb-step .st{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;margin-top:1px}
+.hb-step.run .st{border:2px solid #3a3a40;border-top-color:#ff5a36;animation:hbSpin .7s linear infinite}
+.hb-step.ok{color:#e4e4e7}.hb-step.ok .st{background:rgba(74,222,128,.14);color:#4ade80}.hb-step.ok .st::before{content:"✓";font-weight:800}
+.hb-step code{font-family:var(--mono);font-size:11.5px;color:#ff9a5a}
+.hb-review{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:12.5px;border:1px solid #23462f;background:rgba(74,222,128,.08);border-radius:10px;padding:8px 10px;animation:hbRise .4s var(--ease)}
+.hb-diff{font-family:var(--mono);font-size:12px;line-height:1.75;background:#0c0c0e;min-width:0}
+.hb-diff-h{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid #232327;color:var(--muted);font-size:11.5px}
+.hb-dstat{color:#4ade80}
+.hb-dbody{padding:10px 0;white-space:pre;overflow-x:auto;font:inherit;margin:0;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.hb-dl{display:block;padding:0 14px;min-width:max-content;animation:hbRise .25s var(--ease)}
+.hb-dl.add{background:rgba(74,222,128,.08);color:#bbf7d0}.hb-dl.add::before{content:"+ ";color:#4ade80}
+.hb-dl.del{background:rgba(255,59,31,.08);color:#fecaca}.hb-dl.del::before{content:"- ";color:var(--red)}
+.hb-dl.ctx{color:#71717a}.hb-dl.ctx::before{content:"  "}
+@keyframes hbRise{from{opacity:0;transform:translateY(8px)}}
+@keyframes hbSpin{to{transform:rotate(360deg)}}
+.hb-h{font-size:12px;font-weight:600;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.hb-big{font-size:34px;font-weight:900;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
+.hb-mono{font-family:var(--mono);letter-spacing:-.02em}
+.hb-p{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:6px}
+.hb-bars{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.hb-bar{font-size:12px;color:var(--muted)}
+.hb-tr{height:7px;border-radius:7px;background:#232327;margin-top:4px;overflow:hidden}
+.hb-tr i{display:block;height:100%;width:var(--w);border-radius:7px;background:linear-gradient(90deg,#ff5a36,#ff9a5a);transition:width 1.4s var(--ease)}
+html.js .hb-bars:not(.on) .hb-tr i{width:0}
+.hb-modes{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.hb-modes span{font-size:12px;border-radius:999px;padding:4px 10px;background:rgba(74,222,128,.1);color:#4ade80;border:1px solid rgba(74,222,128,.25)}
+.hb-stack{grid-column:1/5}
+.hb-marq{overflow:hidden;margin-top:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hb-marq>div{display:flex;gap:8px;width:max-content;animation:hbMq 34s linear infinite}
+.hb-marq:hover>div{animation-play-state:paused}
+.hb-marq span{font-size:13px;border:1px solid #2e2e34;border-radius:999px;padding:6px 12px;color:#d4d4d8;white-space:nowrap}
+@keyframes hbMq{to{transform:translateX(calc(-50% - 4px))}}
+html:not(.js) .hb-agent{display:none}
 
 .intro-text{color:var(--muted);font-size:clamp(15.5px,1.25vw,18px);line-height:1.65;max-width:520px}
 .intro-text .w{display:inline-block}
@@ -392,12 +424,13 @@ html.js .intro.play .k-fade{animation:kFade .9s var(--ease) var(--d,0ms) both}
 html.js .intro.play .w{animation:kBlur .8s var(--ease) var(--d,0ms) both}
 html.js .intro.play .k-line{animation:kLine .9s var(--ease) var(--d,0ms) both}
 
-@media (max-width:980px){.intro-grid{grid-template-columns:1fr}.hero-portrait{grid-row:1;max-width:300px}}
+@media (max-width:980px){.hb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hb-hero,.hb-agent,.hb-stack{grid-column:1/3}.hb-photo{grid-column:1/3;grid-row:1;aspect-ratio:4/3;max-height:460px}.hb-ag-body{grid-template-columns:1fr}.hb-steps{border-right:0;border-bottom:1px solid #232327}}
 @media (max-width:620px){
-  .hero-portrait{max-width:250px}
-  .pbadge{left:50%;transform:translateX(-50%);bottom:-16px;white-space:nowrap}
-  .ptag{right:-8px}
-  .screen{height:230px;font-size:12px}
+  .hb-photo{aspect-ratio:4/4.4}
+  .hb-tile{padding:16px}
+  .hb-hero{padding:22px}
+  .hb-big{font-size:28px}
+  .hb-eyebrow{font-size:11.5px}
   .intro-meta{flex-direction:column;gap:6px}
   .role-sep{display:none}
   .role-rot{flex-basis:100%;text-align:left}
@@ -405,7 +438,12 @@ html.js .intro.play .k-line{animation:kLine .9s var(--ease) var(--d,0ms) both}
 }
 @media (prefers-reduced-motion:reduce){
   html.js .intro .k-up,html.js .intro .ch,html.js .intro .k-fade,html.js .intro .w,html.js .intro .k-line{animation:none!important;opacity:1;transform:none;filter:none}
-  .pbadge i{animation:none}
+  .hb-pill i,.hb-marq>div{animation:none}
+  .hb-marq>div{flex-wrap:wrap;width:auto}
+  .hb-marq span[aria-hidden]{display:none}
+  .hb-marq{-webkit-mask-image:none;mask-image:none}
+  .hb-tr i{transition:none}
+  .hb-step,.hb-dl,.hb-review{animation:none}
   .intro-grain,.intro-light,.scroll-cue i{animation:none}
 }
 </style>
@@ -441,40 +479,52 @@ html.js .intro.play .k-line{animation:kLine .9s var(--ease) var(--d,0ms) both}
   <div class="wrap intro-inner" id="introInner">
     <div class="intro-meta k-fade" style="--d:0ms">
       <span><span class="dot"></span>Available · Onsite / Hybrid / Remote</span>
-      <span>Karachi, PK · <time id="localTime">--:--</time> PKT</span>
+      <span>Karachi, PK · PKT</span>
     </div>
 
-    <div class="intro-grid">
-    <div class="intro-main">
-    <div class="intro-head">
-      <p class="hello"><span class="hello-line k-line" style="--d:150ms"></span><span class="mask"><span class="k-up" style="--d:250ms">Hey, I’m</span></span></p>
-      <h1 id="intro-name" class="name" aria-label="Owais Aslam"><span class="word" data-split="350">Owais</span> <span class="word" data-split="560">Aslam</span></h1>
-      <p class="role k-fade" style="--d:900ms">
+    <div class="hb-grid">
+      <div class="hb-tile hb-hero">
+        <span class="hb-eyebrow k-fade" style="--d:100ms"><span class="hb-spark" aria-hidden="true">✦</span>Senior Backend Engineer · AI-assisted development</span>
+        <div class="intro-head">
+          <p class="hello"><span class="hello-line k-line" style="--d:150ms"></span><span class="mask"><span class="k-up" style="--d:250ms">Hey, I’m</span></span></p>
+          <h1 id="intro-name" class="name" aria-label="Owais Aslam"><span class="word" data-split="350">Owais</span> <span class="word" data-split="560">Aslam</span></h1>
+          <p class="hb-tagline k-fade" style="--d:800ms">Backend, accelerated.</p>
+          <p class="role k-fade" style="--d:900ms">
         <span class="role-fixed">Senior Backend Engineer</span><span class="role-sep">|</span><span class="role-rot" id="roleRot"><span class="role-track"><span>Full-Stack Developer</span><span>Node.js &amp; NestJS Specialist</span><span>Scalable Systems Builder</span></span></span>
       </p>
-    </div>
+        </div>
+        <p class="intro-text" data-words="1100">Scalable APIs and robust backend architectures with Node.js, NestJS and Python. 10+ years in production, now shipping faster with human-reviewed AI.</p>
+        <div class="intro-cta">
+          <a href="#projects" class="btn btn-primary k-fade" style="--d:1600ms">View My Work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+          <a href="#contact" class="btn btn-ghost k-fade" style="--d:1700ms">Let’s Connect <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
 
-    <p class="intro-text" data-words="1300">I’m a Senior Backend Engineer passionate about building scalable applications, robust backend architectures, and meaningful digital products.</p>
+      <div class="hb-tile hb-photo k-fade" style="--d:500ms">
+        <img src="photo-ai.jpg" alt="Portrait of Owais Aslam" width="600" height="750" decoding="async">
+        <span class="hb-pill hb-pill-ai"><span class="hb-spark" aria-hidden="true">✦</span>AI-assisted</span>
+        <span class="hb-pill hb-pill-open"><i></i>Open to work</span>
+      </div>
 
-    <div class="owsh k-fade" style="--d:1700ms" id="owsh">
-      <div class="term-bar"><span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>visitor@owais: ~<span class="term-tip">interactive · type or click</span></div>
-      <div class="screen" id="scr" role="log" aria-live="polite" aria-label="Interactive terminal"></div>
-      <div class="sugg" id="sugg"><span>try:</span></div>
-    </div>
+      <div class="hb-tile hb-agent k-fade" style="--d:1300ms" id="hbAgent" aria-label="Demo: shipping a backend feature with AI, reviewed by Owais">
+        <div class="hb-ag-top"><span>Watch me ship with AI · pick a task →</span></div>
+        <div class="hb-ag-body">
+          <div class="hb-steps" aria-live="polite"></div>
+          <div class="hb-diff"><div class="hb-diff-h"><span class="hb-dfile">src/…</span><span class="hb-dstat"></span></div><pre class="hb-dbody"></pre></div>
+        </div>
+      </div>
 
-    <div class="intro-cta">
-      <a href="#projects" class="btn btn-primary k-fade" style="--d:1900ms">View My Work
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
-      <a href="#contact" class="btn btn-ghost k-fade" style="--d:2000ms">Let’s Connect
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-    </div>
-    </div>
-
-    <div class="hero-portrait k-fade" style="--d:600ms">
-      <div class="pcard"><img src="photo-ai.jpg" alt="Portrait of Owais Aslam" width="600" height="750" decoding="async"></div>
-      <div class="pbadge"><i></i>Open to work · Onsite / Remote</div>
-      <div class="ptag"><b>10+</b><small>YEARS</small></div>
-    </div>
+      <div class="hb-tile k-fade" style="--d:1500ms"><h2 class="hb-h">Performance</h2>
+        <div class="hb-bars" id="hbBars">
+          <div class="hb-bar">Response times<div class="hb-tr"><i style="--w:88%"></i></div></div>
+          <div class="hb-bar">Query speed<div class="hb-tr"><i style="--w:76%"></i></div></div>
+          <div class="hb-bar">Data efficiency<div class="hb-tr"><i style="--w:70%"></i></div></div>
+        </div>
+        <p class="hb-p">30–50% gains, delivered</p></div>
+      <div class="hb-tile k-fade" style="--d:1580ms"><h2 class="hb-h">Experience</h2><div class="hb-big" id="hbYears">10+</div><p class="hb-p">years · Tech Carrot (Dubai), Digital Gravity, freelance</p></div>
+      <div class="hb-tile k-fade" style="--d:1660ms"><h2 class="hb-h">Karachi · now</h2><div class="hb-big hb-mono"><time id="localTime">--:--</time></div><div class="hb-modes"><span>Onsite</span><span>Hybrid</span><span>Remote</span></div></div>
+      <div class="hb-tile k-fade" style="--d:1740ms"><h2 class="hb-h">Recognition</h2><div class="hb-big">2×</div><p class="hb-p">Exceptional Performer, Al Ghurair Group IT</p></div>
+      <div class="hb-tile hb-stack k-fade" style="--d:1820ms"><h2 class="hb-h">Stack</h2><div class="hb-marq"><div><span>Node.js</span><span>NestJS</span><span>Express.js</span><span>TypeScript</span><span>Python</span><span>ERPNext</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>AWS</span><span>Azure</span><span>React</span><span>Claude Code</span><span>Docker</span><span>REST APIs</span><span>WebSockets</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">NestJS</span><span aria-hidden="true">Express.js</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Python</span><span aria-hidden="true">ERPNext</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">MongoDB</span><span aria-hidden="true">Redis</span><span aria-hidden="true">AWS</span><span aria-hidden="true">Azure</span><span aria-hidden="true">React</span><span aria-hidden="true">Claude Code</span><span aria-hidden="true">Docker</span><span aria-hidden="true">REST APIs</span><span aria-hidden="true">WebSockets</span></div></div></div>
     </div>
 
     <div class="intro-foot k-fade" style="--d:2200ms">
@@ -959,69 +1009,44 @@ applyFilter();
 
   requestAnimationFrame(()=>intro.classList.add('play'));
 
-  // ---------- interactive terminal ----------
-  const scr=document.getElementById('scr'), sugg=document.getElementById('sugg');
-  const C={
-    help:()=>`<span class="yl">available commands</span>
-  <span class="hl">whoami</span>      who is Owais
-  <span class="hl">skills</span>      the stack
-  <span class="hl">experience</span>  where he has worked
-  <span class="hl">projects</span>    featured work
-  <span class="hl">contact</span>     how to reach him
-  <span class="hl">hire</span>        start the conversation
-  <span class="hl">clear</span>       clear the screen`,
-    whoami:()=>`Owais Aslam: Senior Backend Engineer and Full-Stack Developer.
-10+ years building scalable APIs, backend architectures and real products.
-Based in Karachi, PK · <span class="pr">open to onsite, hybrid &amp; remote roles</span>`,
-    skills:()=>`<span class="pa">backend</span>   Node.js · NestJS · Express.js · TypeScript · Python
-<span class="pa">data</span>      PostgreSQL · MongoDB · Redis
-<span class="pa">cloud</span>     AWS · Azure
-<span class="pa">frontend</span>  React
-<span class="pa">erp</span>       ERPNext`,
-    experience:()=>`<span class="yl">2023–2024</span>  Senior Software Engineer · Tech Carrot, Dubai
-<span class="yl">2017–2022</span>  Senior Software Engineer · Digital Gravity, Karachi
-<span class="yl">freelance</span>  Full-Stack Engineer · BOLT+, LUCT Campus Portal
-<span class="yl">2015–2016</span>  PHP Developer · Traffic Digital, Ikode Studio
-<span class="mu">→ full timeline in the Experience section</span>`,
-    projects:()=>`★ Estate Scribe   ★ Ilmora (school management)
-★ Eqarcom         ★ QR Leads (award-winning, Al Ghurair)
-<span class="mu">→ <a href="#projects">see all 21 projects</a></span>`,
-    contact:()=>`email     <a href="mailto:owaisaslam92@outlook.com">owaisaslam92@outlook.com</a>
-linkedin  <a href="https://linkedin.com/in/dev-owais-aslam" target="_blank" rel="noopener">linkedin.com/in/dev-owais-aslam</a>
-github    <a href="https://github.com/OwaisAslam92" target="_blank" rel="noopener">github.com/OwaisAslam92</a>`,
-    hire:()=>`<span class="pr">✓ request received.</span> Owais would love to hear about your role.
-→ <a href="mailto:owaisaslam92@outlook.com?subject=Opportunity%20for%20Owais">email him now</a> or <a href="#contact">use the contact form</a>`,
-    sudo:()=>`<span class="hl">nice try.</span> you don't need root to hire Owais. try <span class="hl">hire</span>`,
-    ls:()=>`about.md  skills.json  experience.log  projects/  contact.txt`
+  // ---------- ship-with-AI demo + live tiles ----------
+  const T={
+    'Rate-limit an API':{prompt:'Add Redis-backed rate limiting to the payments API. 100 req/min per key, return 429 with Retry-After.',
+      steps:['Read <code>payments.controller.ts</code>, <code>app.module.ts</code>','Plan: guard + Redis sliding window','Write <code>rate-limit.guard.ts</code>','Apply guard to <code>PaymentsController</code>','Run tests: 18 passed'],
+      file:'src/payments/payments.controller.ts',stat:'+9 −1',
+      diff:[['ctx',"@Controller('payments')"],['del','export class PaymentsController {'],['add','@UseGuards(RateLimitGuard)'],['add',"@RateLimit({ limit: 100, window: '1m' })"],['add','export class PaymentsController {'],['ctx','  constructor(private readonly svc: PaymentsService) {}'],['ctx',''],['add','  // 429 + Retry-After handled by RateLimitGuard'],['ctx','  @Post()'],['ctx','  create(@Body() dto: CreatePaymentDto) {'],['ctx','    return this.svc.create(dto);'],['ctx','  }']]},
+    'Add a cache layer':{prompt:'Product lookups are slow. Add a Redis read-through cache with a 5-minute TTL and invalidate on update.',
+      steps:['Profile <code>GET /products/:id</code>: 3 DB queries','Plan: cache-aside with key versioning','Edit <code>products.service.ts</code>','Invalidate on <code>update()</code>','Run tests: 24 passed'],
+      file:'src/products/products.service.ts',stat:'+11 −2',
+      diff:[['ctx','async findOne(id: string) {'],['del','  return this.repo.findOneOrFail({ where: { id } });'],['add','  const key = `product:${id}`;'],['add','  const hit = await this.cache.get<Product>(key);'],['add','  if (hit) return hit;'],['add','  const product = await this.repo.findOneOrFail({ where: { id } });'],['add','  await this.cache.set(key, product, 300);'],['add','  return product;'],['ctx','}'],['ctx',''],['ctx','async update(id: string, dto: UpdateProductDto) {'],['add','  await this.cache.del(`product:${id}`);']]},
+    'Queue a webhook':{prompt:'Stripe webhooks time out under load. Move processing to a queue with retries and idempotency.',
+      steps:['Read <code>webhooks.controller.ts</code>','Plan: ack fast, process in BullMQ worker','Write <code>webhook.processor.ts</code>','Add idempotency key check','Run tests: 15 passed'],
+      file:'src/webhooks/webhooks.controller.ts',stat:'+8 −4',
+      diff:[['ctx',"@Post('stripe')"],['ctx','async handle(@Req() req: RawBodyRequest) {'],['ctx','  const event = this.stripe.verify(req);'],['del','  await this.billing.process(event);'],['del','  await this.mailer.notify(event);'],['add',"  await this.queue.add('stripe', event, {"],['add','    jobId: event.id,          // idempotent'],['add','    attempts: 5,'],['add',"    backoff: { type: 'exponential', delay: 2000 },"],['add','  });'],['del','  return { received: true };'],['add','  return { received: true }; // ack in <50ms']]}
   };
+  const ag=document.getElementById('hbAgent'), tasks=ag.querySelector('.hb-ag-top'), steps=ag.querySelector('.hb-steps'),
+        dfile=ag.querySelector('.hb-dfile'), dstat=ag.querySelector('.hb-dstat'), dbody=ag.querySelector('.hb-dbody');
   const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  let input, hist=[], hi=0;
-  function prompt(){ const d=document.createElement('div'); d.className='tline';
-    d.innerHTML='<span><span class="pr">visitor@owais</span><span class="mu">:~$</span></span><input aria-label="Type a terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">';
-    scr.appendChild(d); input=d.querySelector('input');
-    input.addEventListener('keydown',e=>{
-      if(e.key==='Enter'){ e.preventDefault(); exec(input.value); }
-      else if(e.key==='Tab'){ const v=input.value.trim(); if(!v) return; e.preventDefault(); const m=Object.keys(C).concat('clear').filter(k=>k.startsWith(v)); if(m.length===1) input.value=m[0]; }
-      else if(e.key==='ArrowUp'){ if(hi>0){hi--; input.value=hist[hi]||'';} e.preventDefault(); }
-      else if(e.key==='ArrowDown'){ if(hi<hist.length){hi++; input.value=hist[hi]||'';} e.preventDefault(); } });
-    scr.scrollTop=scr.scrollHeight; }
-  function exec(raw,focus=true){ const cmd=raw.trim(); input.disabled=true; input.value=cmd; if(cmd) hist.push(cmd); hi=hist.length;
-    const key=cmd.split(/\s+/)[0].toLowerCase();
-    if(key==='clear'){ scr.innerHTML=''; prompt(); if(focus) input.focus({preventScroll:true}); return; }
-    const o=document.createElement('pre');
-    o.innerHTML=!cmd?'':C[key]?C[key]():`<span class="hl">command not found:</span> ${esc(cmd)}. type <span class="hl">help</span>`;
-    scr.appendChild(o); prompt(); if(focus) input.focus({preventScroll:true}); }
-  let typing=false;
-  function typeRun(cmd,focus=true){ if(typing||!input||input.disabled) return;
-    if(reduce){ exec(cmd,focus); return; }
-    typing=true; let i=0; input.value='';
-    (function t(){ input.value=cmd.slice(0,++i); if(i<cmd.length) setTimeout(t,45); else setTimeout(()=>{typing=false; exec(cmd,focus);},180); })(); }
-  ['whoami','skills','experience','projects','contact','hire'].forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.textContent=k; b.onclick=()=>typeRun(k); sugg.appendChild(b); });
-  scr.addEventListener('click',e=>{ if(!e.target.closest('a')) input&&input.focus({preventScroll:true}); });
-  scr.innerHTML='<div class="mu">Owais OS v10.0 · type <span class="hl">help</span>, or click a command below</div><br>';
-  prompt();
-  // greet once, when the terminal is on screen (without stealing focus or scrolling the page)
-  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect(); setTimeout(()=>typeRun('whoami',false),reduce?0:2300); } },{threshold:.3}).observe(scr);
+  const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+  let run=0;
+  async function play(name){ const id=++run, t=T[name];
+    tasks.querySelectorAll('.hb-task').forEach(b=>{const on=b.textContent===name; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);});
+    steps.innerHTML=`<div class="hb-prompt"><img src="icons/avatar-96.jpg" alt=""><p>${t.prompt}</p></div>`;
+    dfile.textContent=t.file; dstat.textContent=''; dbody.innerHTML='';
+    for(let i=0;i<t.steps.length;i++){ if(id!==run) return;
+      const st=document.createElement('div'); st.className='hb-step run'; st.innerHTML='<span class="st"></span><span>'+t.steps[i]+'</span>'; steps.appendChild(st);
+      if(i===2){ for(const [c,l] of t.diff){ if(id!==run) return; dbody.insertAdjacentHTML('beforeend',`<span class="hb-dl ${c}">${esc(l)||' '}</span>`); await wait(110); } dstat.textContent=t.stat; }
+      else await wait(620);
+      st.className='hb-step ok'; }
+    if(id!==run) return;
+    steps.insertAdjacentHTML('beforeend','<div class="hb-review"><span aria-hidden="true">👀</span>Reviewed by Owais · approved and merged</div>'); }
+  Object.keys(T).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='hb-task'; b.textContent=k; b.setAttribute('aria-pressed','false'); b.onclick=()=>play(k); tasks.appendChild(b); });
+  const once=(el,fn,th)=>new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ o.disconnect(); fn(); } },{threshold:th}).observe(el);
+  once(steps,()=>setTimeout(()=>play('Rate-limit an API'),reduce?0:900),.25);
+  // performance bars + years counter
+  const bars=document.getElementById('hbBars'), yrs=document.getElementById('hbYears');
+  once(bars,()=>{ bars.classList.add('on'); if(reduce) return; let n=0; const up=()=>{ yrs.textContent=(++n)+'+'; if(n<10) setTimeout(up,70); }; yrs.textContent='0'; up(); },.4);
+
   // scroll: intro eases into the page
   if(!reduce){
     const inner=document.getElementById('introInner'); let ticking=false;
