@@ -168,6 +168,12 @@ h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.025em;line-height:1.15;marg
 .skill-h span{font-family:var(--mono);font-size:11.5px;color:var(--accent);border:1px solid rgba(255,255,255,.35);padding:3px 9px;border-radius:999px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:7px 13px;border-radius:8px;background:var(--bg2);border:1px solid var(--line2);font-size:14px;font-weight:500}
+.chip.lg{display:inline-flex;align-items:center;gap:7px;padding-left:10px}
+.tl{width:16px;height:16px;flex:none;object-fit:contain;filter:grayscale(1) brightness(1.5);opacity:.8;transition:filter .3s,opacity .3s}
+.tl.dk{filter:grayscale(1) invert(1) brightness(.95)}
+.skill:hover .tl,.chip:hover .tl{filter:none;opacity:1}
+.skill:hover .tl.dk,.chip:hover .tl.dk{filter:invert(1) hue-rotate(180deg)}
+@media (hover:none){.tl{filter:none;opacity:1}.tl.dk{filter:invert(1) hue-rotate(180deg)}}
 
 /* projects */
 .featured{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -258,7 +264,15 @@ form .btn{grid-column:1/-1;justify-content:center;padding:14px}
 .form-note{grid-column:1/-1;font-size:13px;color:var(--dim);text-align:center}
 
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.hb-hero .socials{margin-top:18px}
+.soc{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);transition:border-color .2s,transform .2s}
+.soc:hover,.soc:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.si{width:18px;height:18px;filter:grayscale(1) brightness(0) invert(.85);transition:filter .25s}
+.si.sq{filter:grayscale(1) brightness(1.25)}
+.soc:hover .si,a.citem:hover .si{filter:none}
+.soc:hover .si.dk,a.citem:hover .si.dk{filter:invert(1)}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
@@ -498,6 +512,7 @@ html.js .intro.play .k-line{animation:kLine .9s var(--ease) var(--d,0ms) both}
           <a href="#projects" class="btn btn-primary k-fade" style="--d:1600ms">View My Work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
           <a href="#contact" class="btn btn-ghost k-fade" style="--d:1700ms">Let’s Connect <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </div>
+        <div class="socials k-fade" style="--d:1800ms" aria-label="Profiles"><a class="soc" href="https://linkedin.com/in/dev-owais-aslam" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><img class="si sq" src="icons/tech/linkedin.svg" alt="" width="18" height="18"></a><a class="soc" href="https://github.com/OwaisAslam92" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><img class="si dk" src="icons/tech/github.svg" alt="" width="18" height="18"></a><a class="soc" href="https://stackoverflow.com/users/4523402/owais-aslam" target="_blank" rel="noopener me" aria-label="Stack Overflow" title="Stack Overflow"><img class="si" src="icons/tech/stackoverflow.svg" alt="" width="18" height="18"></a></div>
       </div>
 
       <div class="hb-tile hb-photo k-fade" style="--d:500ms">
@@ -595,21 +610,21 @@ html.js .intro.play .k-line{animation:kLine .9s var(--ease) var(--d,0ms) both}
     </div>
     <div class="skills">
       <div class="skill core reveal"><div class="skill-h"><h3>Languages &amp; Backend</h3><span>Core expertise</span></div>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Express.js</span><span class="chip">REST APIs</span><span class="chip">Microservices</span><span class="chip">Python</span><span class="chip">PHP</span></div></div>
+        <div class="chips"><span class="chip lg"><img class="tl" src="icons/tech/javascript.svg" alt="" width="16" height="16" loading="lazy">JavaScript</span><span class="chip lg"><img class="tl" src="icons/tech/typescript.svg" alt="" width="16" height="16" loading="lazy">TypeScript</span><span class="chip lg"><img class="tl" src="icons/tech/nodejs.svg" alt="" width="16" height="16" loading="lazy">Node.js</span><span class="chip lg"><img class="tl" src="icons/tech/nestjs.svg" alt="" width="16" height="16" loading="lazy">NestJS</span><span class="chip lg"><img class="tl dk" src="icons/tech/express.svg" alt="" width="16" height="16" loading="lazy">Express.js</span><span class="chip">REST APIs</span><span class="chip">Microservices</span><span class="chip lg"><img class="tl" src="icons/tech/python.svg" alt="" width="16" height="16" loading="lazy">Python</span><span class="chip lg"><img class="tl" src="icons/tech/php.svg" alt="" width="16" height="16" loading="lazy">PHP</span></div></div>
       <div class="skill reveal"><div class="skill-h"><h3>Frontend &amp; Mobile</h3><span>6</span></div>
-        <div class="chips"><span class="chip">React</span><span class="chip">React Native</span><span class="chip">Vite</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">jQuery</span></div></div>
+        <div class="chips"><span class="chip lg"><img class="tl" src="icons/tech/react.svg" alt="" width="16" height="16" loading="lazy">React</span><span class="chip lg"><img class="tl" src="icons/tech/react.svg" alt="" width="16" height="16" loading="lazy">React Native</span><span class="chip lg"><img class="tl" src="icons/tech/vitejs.svg" alt="" width="16" height="16" loading="lazy">Vite</span><span class="chip lg"><img class="tl" src="icons/tech/html5.svg" alt="" width="16" height="16" loading="lazy">HTML</span><span class="chip lg"><img class="tl" src="icons/tech/css3.svg" alt="" width="16" height="16" loading="lazy">CSS</span><span class="chip lg"><img class="tl" src="icons/tech/jquery.svg" alt="" width="16" height="16" loading="lazy">jQuery</span></div></div>
       <div class="skill reveal"><div class="skill-h"><h3>Databases &amp; Caching</h3><span>5</span></div>
-        <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Prisma</span></div></div>
+        <div class="chips"><span class="chip lg"><img class="tl" src="icons/tech/postgresql.svg" alt="" width="16" height="16" loading="lazy">PostgreSQL</span><span class="chip lg"><img class="tl" src="icons/tech/mongodb.svg" alt="" width="16" height="16" loading="lazy">MongoDB</span><span class="chip lg"><img class="tl" src="icons/tech/mysql.svg" alt="" width="16" height="16" loading="lazy">MySQL</span><span class="chip lg"><img class="tl" src="icons/tech/redis.svg" alt="" width="16" height="16" loading="lazy">Redis</span><span class="chip lg"><img class="tl dk" src="icons/tech/prisma.svg" alt="" width="16" height="16" loading="lazy">Prisma</span></div></div>
       <div class="skill reveal"><div class="skill-h"><h3>Real-Time</h3><span>3</span></div>
-        <div class="chips"><span class="chip">Socket.IO</span><span class="chip">WebSockets</span><span class="chip">Web Audio API</span></div></div>
+        <div class="chips"><span class="chip lg"><img class="tl dk" src="icons/tech/socketio.svg" alt="" width="16" height="16" loading="lazy">Socket.IO</span><span class="chip">WebSockets</span><span class="chip">Web Audio API</span></div></div>
       <div class="skill reveal"><div class="skill-h"><h3>Cloud &amp; DevOps</h3><span>8</span></div>
-        <div class="chips"><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">Azure DevOps</span><span class="chip">CI/CD</span></div></div>
+        <div class="chips"><span class="chip lg"><img class="tl dk" src="icons/tech/amazonwebservices.svg" alt="" width="16" height="16" loading="lazy">AWS</span><span class="chip lg"><img class="tl" src="icons/tech/azure.svg" alt="" width="16" height="16" loading="lazy">Azure</span><span class="chip lg"><img class="tl" src="icons/tech/docker.svg" alt="" width="16" height="16" loading="lazy">Docker</span><span class="chip lg"><img class="tl dk" src="icons/tech/linux.svg" alt="" width="16" height="16" loading="lazy">Linux</span><span class="chip lg"><img class="tl" src="icons/tech/git.svg" alt="" width="16" height="16" loading="lazy">Git</span><span class="chip lg"><img class="tl" src="icons/tech/githubactions.svg" alt="" width="16" height="16" loading="lazy">GitHub Actions</span><span class="chip lg"><img class="tl" src="icons/tech/azuredevops.svg" alt="" width="16" height="16" loading="lazy">Azure DevOps</span><span class="chip">CI/CD</span></div></div>
       <div class="skill reveal"><div class="skill-h"><h3>AWS Services</h3><span>6</span></div>
-        <div class="chips"><span class="chip">SQS</span><span class="chip">SES</span><span class="chip">Cognito</span><span class="chip">S3</span><span class="chip">Lambda</span><span class="chip">RDS</span></div></div>
+        <div class="chips"><span class="chip lg"><img class="tl dk" src="icons/tech/amazonwebservices.svg" alt="" width="16" height="16" loading="lazy">SQS</span><span class="chip lg"><img class="tl dk" src="icons/tech/amazonwebservices.svg" alt="" width="16" height="16" loading="lazy">SES</span><span class="chip lg"><img class="tl dk" src="icons/tech/amazonwebservices.svg" alt="" width="16" height="16" loading="lazy">Cognito</span><span class="chip lg"><img class="tl dk" src="icons/tech/amazonwebservices.svg" alt="" width="16" height="16" loading="lazy">S3</span><span class="chip lg"><img class="tl dk" src="icons/tech/amazonwebservices.svg" alt="" width="16" height="16" loading="lazy">Lambda</span><span class="chip lg"><img class="tl dk" src="icons/tech/amazonwebservices.svg" alt="" width="16" height="16" loading="lazy">RDS</span></div></div>
       <div class="skill reveal"><div class="skill-h"><h3>Practices</h3><span>5</span></div>
-        <div class="chips"><span class="chip">System Design</span><span class="chip">Agile / Scrum</span><span class="chip">API Optimisation</span><span class="chip">Database Design</span><span class="chip">Claude Code</span></div></div>
+        <div class="chips"><span class="chip">System Design</span><span class="chip">Agile / Scrum</span><span class="chip">API Optimisation</span><span class="chip">Database Design</span><span class="chip lg"><img class="tl" src="icons/tech/claude.svg" alt="" width="16" height="16" loading="lazy">Claude Code</span></div></div>
       <div class="skill reveal"><div class="skill-h"><h3>ERP &amp; Business Systems</h3><span>3</span></div>
-        <div class="chips"><span class="chip">ERPNext</span><span class="chip">Python</span><span class="chip">Microsoft D365 CRM</span></div></div>
+        <div class="chips"><span class="chip">ERPNext</span><span class="chip lg"><img class="tl" src="icons/tech/python.svg" alt="" width="16" height="16" loading="lazy">Python</span><span class="chip">Microsoft D365 CRM</span></div></div>
     </div>
   </div>
 </section>
@@ -839,8 +854,9 @@ html.js .intro.play .k-line{animation:kLine .9s var(--ease) var(--d,0ms) both}
       <div class="clist">
         <a class="citem" href="mailto:owaisaslam92@outlook.com"><span class="icon">✉</span><div><small>Email</small><div>owaisaslam92@outlook.com</div></div></a>
         <a class="citem" href="https://wa.me/923358111221" target="_blank" rel="noopener"><span class="icon">☏</span><div><small>WhatsApp</small><div>+92 335 8111221</div></div></a>
-        <a class="citem" href="https://linkedin.com/in/dev-owais-aslam" target="_blank" rel="noopener"><span class="icon">in</span><div><small>LinkedIn</small><div>/in/dev-owais-aslam</div></div></a>
-        <a class="citem" href="https://github.com/OwaisAslam92" target="_blank" rel="noopener"><span class="icon">⌥</span><div><small>GitHub</small><div>github.com/OwaisAslam92</div></div></a>
+        <a class="citem" href="https://linkedin.com/in/dev-owais-aslam" target="_blank" rel="noopener"><span class="icon"><img class="si sq" src="icons/tech/linkedin.svg" alt="" width="18" height="18"></span><div><small>LinkedIn</small><div>/in/dev-owais-aslam</div></div></a>
+        <a class="citem" href="https://github.com/OwaisAslam92" target="_blank" rel="noopener"><span class="icon"><img class="si dk" src="icons/tech/github.svg" alt="" width="18" height="18"></span><div><small>GitHub</small><div>github.com/OwaisAslam92</div></div></a>
+        <a class="citem" href="https://stackoverflow.com/users/4523402/owais-aslam" target="_blank" rel="noopener"><span class="icon"><img class="si" src="icons/tech/stackoverflow.svg" alt="" width="18" height="18"></span><div><small>Stack Overflow</small><div>/users/4523402/owais-aslam</div></div></a>
         <div class="citem"><span class="icon">⌖</span><div><small>Location</small><div>Karachi, Pakistan · Onsite, hybrid or remote</div></div></div>
       </div>
     </div>
@@ -868,6 +884,7 @@ html.js .intro.play .k-line{animation:kLine .9s var(--ease) var(--d,0ms) both}
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Owais Aslam · Senior Full-Stack Engineer</span>
+    <div class="socials"><a class="soc" href="https://linkedin.com/in/dev-owais-aslam" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><img class="si sq" src="icons/tech/linkedin.svg" alt="" width="18" height="18"></a><a class="soc" href="https://github.com/OwaisAslam92" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><img class="si dk" src="icons/tech/github.svg" alt="" width="18" height="18"></a><a class="soc" href="https://stackoverflow.com/users/4523402/owais-aslam" target="_blank" rel="noopener me" aria-label="Stack Overflow" title="Stack Overflow"><img class="si" src="icons/tech/stackoverflow.svg" alt="" width="18" height="18"></a></div>
     <a href="#home">Back to top ↑</a>
   </div>
 </footer>
